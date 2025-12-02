@@ -1,0 +1,1505 @@
+{
+	"info": {
+		"_postman_id": "a36d6eb5-3d51-4547-bfd5-08f3c5634c3b",
+		"name": "Online Store API",
+		"description": "API для онлайн-магазина с функционалом каталога товаров, корзины, заказов и отзывов\n\nContact Support:\n Name: API Support\n Email: support@onlinestore.com",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "50461118",
+		"_collection_link": "https://nikson-12345-vs-9628428.postman.co/workspace/Nikita's-Workspace~07b84600-06a6-4d57-8347-eb7b465e0c00/collection/50461118-a36d6eb5-3d51-4547-bfd5-08f3c5634c3b?action=share&source=collection_link&creator=50461118"
+	},
+	"item": [
+		{
+			"name": "products",
+			"item": [
+				{
+					"name": "{productId}",
+					"item": [
+						{
+							"name": "reviews",
+							"item": [
+								{
+									"name": "Получить отзывы о товаре",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/products/:productId/reviews",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"products",
+												":productId",
+												"reviews"
+											],
+											"variable": [
+												{
+													"key": "productId",
+													"value": "4635"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Успешный запрос",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/products/:productId/reviews",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"products",
+														":productId",
+														"reviews"
+													],
+													"variable": [
+														{
+															"key": "productId",
+															"value": "4635"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"reviews\": [\n    {\n      \"id\": 8333,\n      \"productId\": 7314,\n      \"customerId\": 4794,\n      \"rating\": 4,\n      \"comment\": \"string\"\n    },\n    {\n      \"id\": 3616,\n      \"productId\": 5707,\n      \"customerId\": 6949,\n      \"rating\": 2,\n      \"comment\": \"string\"\n    }\n  ],\n  \"averageRating\": 1412.3737884269926\n}"
+										},
+										{
+											"name": "Товар не найден",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/products/:productId/reviews",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"products",
+														":productId",
+														"reviews"
+													],
+													"variable": [
+														{
+															"key": "productId",
+															"value": "4635"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+										}
+									]
+								},
+								{
+									"name": "Добавить отзыв о товаре",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"rating\": 2,\n  \"comment\": \"string\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/products/:productId/reviews",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"products",
+												":productId",
+												"reviews"
+											],
+											"variable": [
+												{
+													"key": "productId",
+													"value": "4635"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Отзыв добавлен",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"rating\": 2,\n  \"comment\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/products/:productId/reviews",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"products",
+														":productId",
+														"reviews"
+													],
+													"variable": [
+														{
+															"key": "productId",
+															"value": "4635"
+														}
+													]
+												}
+											},
+											"status": "Created",
+											"code": 201,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"id\": 3504,\n  \"productId\": 3677,\n  \"customerId\": 3786,\n  \"rating\": 3,\n  \"comment\": \"string\"\n}"
+										},
+										{
+											"name": "Неверные данные",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"rating\": 2,\n  \"comment\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/products/:productId/reviews",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"products",
+														":productId",
+														"reviews"
+													],
+													"variable": [
+														{
+															"key": "productId",
+															"value": "4635"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+										},
+										{
+											"name": "Товар не найден",
+											"originalRequest": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"rating\": 2,\n  \"comment\": \"string\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/products/:productId/reviews",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"products",
+														":productId",
+														"reviews"
+													],
+													"variable": [
+														{
+															"key": "productId",
+															"value": "4635"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Получить информацию о товаре",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/products/:productId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products",
+										":productId"
+									],
+									"variable": [
+										{
+											"key": "productId",
+											"value": "4635"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Успешный запрос",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer <token>",
+												"description": "Added as a part of security scheme: bearer"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/products/:productId",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"products",
+												":productId"
+											],
+											"variable": [
+												{
+													"key": "productId",
+													"value": "4635"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": 4544,\n  \"name\": \"string\",\n  \"price\": 1381.0355197120127,\n  \"category\": \"string\",\n  \"description\": \"string\",\n  \"imageUrl\": \"https://MAdFsTJDpjkgqgUyMR.poxcIHJ7KNvA1.NX+sCNXShS5ewsBYlQWXcb\",\n  \"stock\": 3758\n}"
+								},
+								{
+									"name": "Товар не найден",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer <token>",
+												"description": "Added as a part of security scheme: bearer"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/products/:productId",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"products",
+												":productId"
+											],
+											"variable": [
+												{
+													"key": "productId",
+													"value": "4635"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Получить список товаров",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/products?category=string&minPrice=6093.835218328467&maxPrice=6093.835218328467&page=1&limit=20",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"products"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "string",
+									"description": "Фильтр по категории"
+								},
+								{
+									"key": "minPrice",
+									"value": "6093.835218328467",
+									"description": "Минимальная цена"
+								},
+								{
+									"key": "maxPrice",
+									"value": "6093.835218328467",
+									"description": "Максимальная цена"
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Номер страницы"
+								},
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Количество товаров на странице"
+								}
+							]
+						},
+						"description": "Возвращает список товаров с возможностью фильтрации и пагинации"
+					},
+					"response": [
+						{
+							"name": "Успешный запрос",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/products?category=string&minPrice=6093.835218328467&maxPrice=6093.835218328467&page=1&limit=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "category",
+											"value": "string",
+											"description": "Фильтр по категории"
+										},
+										{
+											"key": "minPrice",
+											"value": "6093.835218328467",
+											"description": "Минимальная цена"
+										},
+										{
+											"key": "maxPrice",
+											"value": "6093.835218328467",
+											"description": "Максимальная цена"
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"description": "Номер страницы"
+										},
+										{
+											"key": "limit",
+											"value": "20",
+											"description": "Количество товаров на странице"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"products\": [\n    {\n      \"id\": 8767,\n      \"name\": \"string\",\n      \"price\": 2553.500986900503,\n      \"category\": \"string\",\n      \"description\": \"string\",\n      \"imageUrl\": \"http://yRabeBFrBKGKkOJmRvGLpGwzd.mmy,LOjPR-LjtqkU.IGkjbZSLVLILBjfucpx,9\",\n      \"stock\": 3494\n    },\n    {\n      \"id\": 8867,\n      \"name\": \"string\",\n      \"price\": 9009.414199954517,\n      \"category\": \"string\",\n      \"description\": \"string\",\n      \"imageUrl\": \"http://sZvUcQouaFTFYFzG.qeubEWfGbAEpkGliJfU,XcVWh3\",\n      \"stock\": 3963\n    }\n  ],\n  \"total\": 9573,\n  \"page\": 7243,\n  \"totalPages\": 9024\n}"
+						},
+						{
+							"name": "Ошибка сервера",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/products?category=string&minPrice=6093.835218328467&maxPrice=6093.835218328467&page=1&limit=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"products"
+									],
+									"query": [
+										{
+											"key": "category",
+											"value": "string",
+											"description": "Фильтр по категории"
+										},
+										{
+											"key": "minPrice",
+											"value": "6093.835218328467",
+											"description": "Минимальная цена"
+										},
+										{
+											"key": "maxPrice",
+											"value": "6093.835218328467",
+											"description": "Максимальная цена"
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"description": "Номер страницы"
+										},
+										{
+											"key": "limit",
+											"value": "20",
+											"description": "Количество товаров на странице"
+										}
+									]
+								}
+							},
+							"status": "Internal Server Error",
+							"code": 500,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "cart",
+			"item": [
+				{
+					"name": "Получить содержимое корзины",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/cart",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cart"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Успешный запрос",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 2892,\n  \"customerId\": 9111,\n  \"items\": [\n    {\n      \"productId\": 8994,\n      \"productName\": \"string\",\n      \"quantity\": 8735,\n      \"price\": 1761.0432473160165\n    },\n    {\n      \"productId\": 7182,\n      \"productName\": \"string\",\n      \"quantity\": 5664,\n      \"price\": 218.33830000457465\n    }\n  ],\n  \"total\": 1341.3208166218049\n}"
+						},
+						{
+							"name": "Корзина не найдена",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Добавить товар в корзину",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"productId\": 8211,\n  \"quantity\": 6424\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/cart",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"cart"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Товар добавлен в корзину",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"productId\": 8211,\n  \"quantity\": 6424\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 2892,\n  \"customerId\": 9111,\n  \"items\": [\n    {\n      \"productId\": 8994,\n      \"productName\": \"string\",\n      \"quantity\": 8735,\n      \"price\": 1761.0432473160165\n    },\n    {\n      \"productId\": 7182,\n      \"productName\": \"string\",\n      \"quantity\": 5664,\n      \"price\": 218.33830000457465\n    }\n  ],\n  \"total\": 1341.3208166218049\n}"
+						},
+						{
+							"name": "Неверные данные",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"productId\": 8211,\n  \"quantity\": 6424\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+						},
+						{
+							"name": "Товар не найден",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"productId\": 8211,\n  \"quantity\": 6424\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/cart",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"cart"
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "orders",
+			"item": [
+				{
+					"name": "{orderId}",
+					"item": [
+						{
+							"name": "tracking",
+							"item": [
+								{
+									"name": "Отслеживание заказа",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/orders/:orderId/tracking",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"orders",
+												":orderId",
+												"tracking"
+											],
+											"variable": [
+												{
+													"key": "orderId",
+													"value": "4635"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Успешный запрос",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/orders/:orderId/tracking",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"orders",
+														":orderId",
+														"tracking"
+													],
+													"variable": [
+														{
+															"key": "orderId",
+															"value": "4635"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"orderId\": 194,\n  \"status\": \"string\",\n  \"trackingNumber\": \"string\",\n  \"estimatedDelivery\": \"2006-06-26T21:14:40.644Z\",\n  \"history\": [\n    {\n      \"timestamp\": \"1993-10-21T14:43:30.327Z\",\n      \"status\": \"string\",\n      \"description\": \"string\"\n    },\n    {\n      \"timestamp\": \"2016-11-12T15:18:47.308Z\",\n      \"status\": \"string\",\n      \"description\": \"string\"\n    }\n  ]\n}"
+										},
+										{
+											"name": "Заказ не найден",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/orders/:orderId/tracking",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"orders",
+														":orderId",
+														"tracking"
+													],
+													"variable": [
+														{
+															"key": "orderId",
+															"value": "4635"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Получить информацию о заказе",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/orders/:orderId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders",
+										":orderId"
+									],
+									"variable": [
+										{
+											"key": "orderId",
+											"value": "4635"
+										}
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Успешный запрос",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer <token>",
+												"description": "Added as a part of security scheme: bearer"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/orders/:orderId",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"orders",
+												":orderId"
+											],
+											"variable": [
+												{
+													"key": "orderId",
+													"value": "4635"
+												}
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"id\": 6493,\n  \"customerId\": 1619,\n  \"status\": \"confirmed\",\n  \"total\": 2232.9925310672593,\n  \"items\": [\n    {\n      \"productId\": 5434,\n      \"productName\": \"string\",\n      \"quantity\": 9498,\n      \"price\": 1342.295316647335\n    },\n    {\n      \"productId\": 6443,\n      \"productName\": \"string\",\n      \"quantity\": 7694,\n      \"price\": 1478.2148679262575\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"postalCode\": \"string\",\n    \"country\": \"string\"\n  },\n  \"paymentMethod\": \"string\",\n  \"shippingMethod\": \"string\",\n  \"promoCode\": \"string\"\n}"
+								},
+								{
+									"name": "Заказ не найден",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											},
+											{
+												"key": "Authorization",
+												"value": "Bearer <token>",
+												"description": "Added as a part of security scheme: bearer"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/orders/:orderId",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"orders",
+												":orderId"
+											],
+											"variable": [
+												{
+													"key": "orderId",
+													"value": "4635"
+												}
+											]
+										}
+									},
+									"status": "Not Found",
+									"code": 404,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Создать заказ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"shippingAddress\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"postalCode\": \"string\",\n    \"country\": \"string\"\n  },\n  \"paymentMethod\": \"cash_on_delivery\",\n  \"shippingMethod\": \"standard\",\n  \"promoCode\": \"string\"\n}",
+							"options": {
+								"raw": {
+									"headerFamily": "json",
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/orders",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"orders"
+							]
+						},
+						"description": "Оформление заказа из текущей корзины"
+					},
+					"response": [
+						{
+							"name": "Заказ создан",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"shippingAddress\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"postalCode\": \"string\",\n    \"country\": \"string\"\n  },\n  \"paymentMethod\": \"cash_on_delivery\",\n  \"shippingMethod\": \"standard\",\n  \"promoCode\": \"string\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/orders",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"id\": 6493,\n  \"customerId\": 1619,\n  \"status\": \"confirmed\",\n  \"total\": 2232.9925310672593,\n  \"items\": [\n    {\n      \"productId\": 5434,\n      \"productName\": \"string\",\n      \"quantity\": 9498,\n      \"price\": 1342.295316647335\n    },\n    {\n      \"productId\": 6443,\n      \"productName\": \"string\",\n      \"quantity\": 7694,\n      \"price\": 1478.2148679262575\n    }\n  ],\n  \"shippingAddress\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"postalCode\": \"string\",\n    \"country\": \"string\"\n  },\n  \"paymentMethod\": \"string\",\n  \"shippingMethod\": \"string\",\n  \"promoCode\": \"string\"\n}"
+						},
+						{
+							"name": "Неверные данные или пустая корзина",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "Authorization",
+										"value": "Bearer <token>",
+										"description": "Added as a part of security scheme: bearer"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"shippingAddress\": {\n    \"street\": \"string\",\n    \"city\": \"string\",\n    \"postalCode\": \"string\",\n    \"country\": \"string\"\n  },\n  \"paymentMethod\": \"cash_on_delivery\",\n  \"shippingMethod\": \"standard\",\n  \"promoCode\": \"string\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/orders",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "promocodes",
+			"item": [
+				{
+					"name": "{code}",
+					"item": [
+						{
+							"name": "validate",
+							"item": [
+								{
+									"name": "Проверить промокод",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/promocodes/:code/validate",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"promocodes",
+												":code",
+												"validate"
+											],
+											"variable": [
+												{
+													"key": "code",
+													"value": "string"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "Промокод действителен",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/promocodes/:code/validate",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"promocodes",
+														":code",
+														"validate"
+													],
+													"variable": [
+														{
+															"key": "code",
+															"value": "string"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"valid\": false,\n  \"discount\": 2391.281654755715,\n  \"discountType\": \"percentage\"\n}"
+										},
+										{
+											"name": "Промокод недействителен",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													},
+													{
+														"key": "Authorization",
+														"value": "Bearer <token>",
+														"description": "Added as a part of security scheme: bearer"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/promocodes/:code/validate",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"promocodes",
+														":code",
+														"validate"
+													],
+													"variable": [
+														{
+															"key": "code",
+															"value": "string"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"code\": 6944,\n  \"message\": \"string\"\n}"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{bearerToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://jsonplaceholder.typicode.com"
+		}
+	]
+}
